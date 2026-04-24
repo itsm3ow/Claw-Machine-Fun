@@ -27,14 +27,17 @@ export type GamePhase = "idle" | "moving" | "grabbing" | "returning" | "celebrat
 
 const generatePlushies = (): PlushieInstance[] => {
   const instances: PlushieInstance[] = [];
-  for (let i = 0; i < 12; i++) {
+  // Spread plushies more evenly across the machine width — easier to aim
+  for (let i = 0; i < 14; i++) {
     const def = PLUSHIE_DEFS[Math.floor(Math.random() * PLUSHIE_DEFS.length)];
+    const slot = (i % 7) / 6; // 0..1
+    const jitter = (Math.random() - 0.5) * 8;
     instances.push({
       instanceId: `p-${Date.now()}-${i}`,
       defId: def.id,
-      x: 10 + Math.random() * 80, // 10% to 90%
-      y: 75 + Math.random() * 20, // 75% to 95% (bottom pile)
-      rotation: (Math.random() - 0.5) * 60, // -30 to 30 deg
+      x: 12 + slot * 76 + jitter, // ~12 to 88
+      y: 70 + Math.random() * 22,
+      rotation: (Math.random() - 0.5) * 50,
     });
   }
   return instances;

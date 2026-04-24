@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useGameState, PlushieInstance } from "@/hooks/useGameState";
 import { Claw } from "@/components/Claw";
 import { Plushie } from "@/components/Plushie";
-import { Controls } from "@/components/Controls";
+import { Joystick } from "@/components/Joystick";
 import { TrophyShelf } from "@/components/TrophyShelf";
 import { Confetti } from "@/components/Confetti";
 import { audio } from "@/lib/audio";
@@ -52,23 +52,20 @@ export function Home() {
 
   const handleClawGrabComplete = () => {
     if (gamePhase !== "grabbing") return;
-    
-    // Proximity check
-    // Claw is at clawX (percentage). Let's say claw width is about 10-15%.
-    // Plushies have their own X.
-    const grabRange = 8; // 8% range
-    
-    const candidate = activePlushies.find(
-      (p) => Math.abs(p.x - clawX) <= grabRange
-    );
 
-    let success = false;
-    let actualGrabbed = null;
+    // Easier catching: bigger grab range, pick the closest plushie
+    const grabRange = 14; // ~14% width — generous
+
+    const candidate = activePlushies
+      .map((p) => ({ p, d: Math.abs(p.x - clawX) }))
+      .filter(({ d }) => d <= grabRange)
+      .sort((a, b) => a.d - b.d)[0]?.p;
+
+    let actualGrabbed: PlushieInstance | null = null;
 
     if (candidate) {
-      // RNG chance
-      if (Math.random() < 0.6) {
-        success = true;
+      // High success rate when there's something nearby
+      if (Math.random() < 0.88) {
         actualGrabbed = candidate;
       }
     }
@@ -78,20 +75,19 @@ export function Home() {
   };
 
   useEffect(() => {
-    if (gamePhase === "returning") {
-      // Simulate return journey
-      const timer = setTimeout(() => {
-        if (grabbedPlushie) {
-          audio.playWin();
-          handleGrabResult(true, grabbedPlushie);
-        } else {
-          audio.playFail();
-          handleGrabResult(false);
-        }
-        setGrabbedPlushie(null);
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
+    if (gamePhase !== "returning") return undefined;
+    // Simulate return journey
+    const timer = setTimeout(() => {
+      if (grabbedPlushie) {
+        audio.playWin();
+        handleGrabResult(true, grabbedPlushie);
+      } else {
+        audio.playFail();
+        handleGrabResult(false);
+      }
+      setGrabbedPlushie(null);
+    }, 1500);
+    return () => clearTimeout(timer);
   }, [gamePhase, grabbedPlushie, handleGrabResult]);
 
   return (
@@ -151,7 +147,6 @@ export function Home() {
               )}
             </div>
 
-            <TrophyShelf collection={collection} />
           </div>
 
           {/* Center: The Machine */}
@@ -179,11 +174,12 @@ export function Home() {
                 {/* Plushies */}
                 <div className="absolute inset-0 z-0">
                   {activePlushies.map((p) => (
-                    <Plushie 
-                      key={p.instanceId} 
-                      instance={p} 
+                    <Plushie
+                      key={p.instanceId}
+                      instance={p}
                       isGrabbed={grabbedPlushie?.instanceId === p.instanceId}
                       phase={gamePhase}
+                      clawX={clawX}
                     />
                   ))}
                 </div>
@@ -277,16 +273,21 @@ export function Home() {
 
             </div>
 
-            {/* External Controls */}
-            <Controls 
-              phase={gamePhase} 
+            {/* External Controls — joystick + grab */}
+            <Joystick
+              phase={gamePhase}
               isMachineActive={isMachineActive}
               onMove={moveClaw}
               onDrop={dropClaw}
             />
 
           </div>
-          
+
+          {/* Right Panel: Trophy shelf */}
+          <div className="order-3 w-full lg:w-auto flex justify-center">
+            <TrophyShelf collection={collection} />
+          </div>
+
         </div>
       </div>
     </div>
