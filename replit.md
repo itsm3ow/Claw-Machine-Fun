@@ -25,3 +25,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+- **claw-machine** (`/`) — Purrfect Catch: a colorful, kids-arcade themed claw machine game. Frontend-only React + Vite + Framer Motion app. Players insert coins, operate the claw, and try to catch hand-drawn cat plushies. Coins and collection persist via localStorage. Sound effects generated with Web Audio API (no audio files).

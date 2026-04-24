@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Plushie Claw Machine"
+version = "1.0.0"
+id = "artifacts/claw-machine"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18163
+
+[services.development]
+run = "pnpm --filter @workspace/claw-machine run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/claw-machine", "run", "build" ]
+publicDir = "artifacts/claw-machine/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18163"
+BASE_PATH = "/"
