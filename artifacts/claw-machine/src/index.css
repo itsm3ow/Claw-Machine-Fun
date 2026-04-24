@@ -205,8 +205,51 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden;
-    background-image: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, transparent 70%);
+    @apply font-sans antialiased text-foreground overflow-x-hidden;
+    color: hsl(var(--foreground));
+    background-color: #ffd1e8;
+    background-image:
+      /* sparkle stars */
+      radial-gradient(circle at 12% 18%, rgba(255,255,255,0.95) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 32%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 32% 72%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 88% 82%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+      /* confetti dots — magenta */
+      radial-gradient(circle at 18% 42%, rgba(255,84,166,0.55) 0 7px, transparent 8px),
+      radial-gradient(circle at 62% 78%, rgba(255,84,166,0.45) 0 6px, transparent 7px),
+      /* confetti dots — cyan */
+      radial-gradient(circle at 72% 14%, rgba(0,200,235,0.55) 0 7px, transparent 8px),
+      radial-gradient(circle at 8% 84%, rgba(0,200,235,0.45) 0 6px, transparent 7px),
+      /* confetti dots — yellow */
+      radial-gradient(circle at 44% 22%, rgba(255,215,80,0.55) 0 7px, transparent 8px),
+      radial-gradient(circle at 92% 58%, rgba(255,215,80,0.45) 0 6px, transparent 7px),
+      /* confetti dots — purple */
+      radial-gradient(circle at 28% 10%, rgba(170,110,255,0.45) 0 6px, transparent 7px),
+      radial-gradient(circle at 56% 50%, rgba(170,110,255,0.40) 0 5px, transparent 6px),
+      /* soft white center vignette to keep cards readable */
+      radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 55%),
+      /* base candy gradient */
+      linear-gradient(135deg, #fff1a8 0%, #ffc1de 25%, #c9b8ff 55%, #a6e9ff 100%);
+    background-size:
+      280px 280px,
+      280px 280px,
+      280px 280px,
+      280px 280px,
+      320px 320px,
+      320px 320px,
+      320px 320px,
+      320px 320px,
+      320px 320px,
+      320px 320px,
+      320px 320px,
+      320px 320px,
+      100% 100%,
+      100% 100%;
+    background-attachment:
+      fixed, fixed, fixed, fixed,
+      fixed, fixed, fixed, fixed,
+      fixed, fixed, fixed, fixed,
+      fixed, fixed;
   }
 }
 
